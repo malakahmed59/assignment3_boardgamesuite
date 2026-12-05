@@ -1,6 +1,9 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "memory-tic-tac-toe.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -11,12 +14,25 @@ void play_xo() {
     game.run();
 }
 
+void play_mttt() {
+    auto ui = std::make_shared<mttt::MemoryConsoleUI>();
+    auto board = std::make_shared<mttt::MemoryBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+    std::cout << "\nActual board at end of game:\n";
+    ui->display_board_matrix(board->get_board_matrix());
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
+            << "2. Memory Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -30,12 +46,15 @@ int main() {
         if (choice == 0) break;
 
         switch (choice) {
-        case 1:
-            play_xo();
-            break;
-        default:
-            std::cout << "Invalid choice. Try again.\n";
-            break;
+            case 1:
+                play_xo();
+                break;
+            case 2:
+                play_mttt();
+                break;
+            default:
+                std::cout << "Invalid choice. Try again.\n";
+                break;
         }
     }
     return 0;

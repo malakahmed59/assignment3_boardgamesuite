@@ -8,4 +8,6 @@ add_executable(assignment3_boardgamesuite
         XO_Game.cpp
         XO_Game.h
         BoardGame_Framework.h
+        memory-tic-tac-toe.h
+        memory-tic-tac-toe.cpp
 )
