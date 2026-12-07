@@ -22,8 +22,7 @@ bool Numerical_Board::is_valid_number_for_symbol(int num, int symbol) const {
     if (num < 1 || num > 9) return false;
     if (used_numbers[num]) return false;
 
-    // symbol == 1 -> Odd numbers (1, 3, 5, 7, 9)
-    // symbol == 2 -> Even numbers (2, 4, 6, 8)
+   
     if (symbol == 1) {
         return (num % 2) == 1;
     }
@@ -34,7 +33,7 @@ bool Numerical_Board::is_valid_number_for_symbol(int num, int symbol) const {
 }
 
 bool Numerical_Board::has_line_sum_15() const {
-    // Check rows
+   
     for (int r = 0; r < 3; ++r) {
         if (board[r][0] != 0 && board[r][1] != 0 && board[r][2] != 0) {
             if (board[r][0] + board[r][1] + board[r][2] == 15) {
@@ -43,7 +42,7 @@ bool Numerical_Board::has_line_sum_15() const {
         }
     }
 
-    // Check columns
+   
     for (int c = 0; c < 3; ++c) {
         if (board[0][c] != 0 && board[1][c] != 0 && board[2][c] != 0) {
             if (board[0][c] + board[1][c] + board[2][c] == 15) {
@@ -52,14 +51,14 @@ bool Numerical_Board::has_line_sum_15() const {
         }
     }
 
-    // Check main diagonal
+    
     if (board[0][0] != 0 && board[1][1] != 0 && board[2][2] != 0) {
         if (board[0][0] + board[1][1] + board[2][2] == 15) {
             return true;
         }
     }
 
-    // Check anti-diagonal
+    
     if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0) {
         if (board[0][2] + board[1][1] + board[2][0] == 15) {
             return true;
@@ -85,8 +84,7 @@ bool Numerical_Board::update_board(const bgf::Move<int>& move) {
 }
 
 bool Numerical_Board::is_win(const bgf::Player<int>& /*player*/) const {
-    // Any line (row, column, or diagonal) summing to 15 wins for the active player
-    // who just completed that line.
+   
     return has_line_sum_15();
 }
 
@@ -153,7 +151,7 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> Numerical_UI::setup_players() {
             return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
         }
         return std::make_shared<bgf::Player<int>>(name, symbol, type);
-    };
+        };
 
     return {
         make_player(name1, 1, type1),
@@ -189,7 +187,7 @@ std::optional<bgf::Move<int>> Numerical_UI::get_human_move(const bgf::Player<int
     }
 
     bool valid_parity = (symbol == 1) ? (num >= 1 && num <= 9 && num % 2 == 1)
-                                    : (num >= 2 && num <= 8 && num % 2 == 0);
+        : (num >= 2 && num <= 8 && num % 2 == 0);
     if (!valid_parity) {
         std::cout << "Number must be " << group_label << " and not yet used.\n";
         return std::nullopt;
