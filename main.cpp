@@ -2,9 +2,16 @@
 #include "XO_Game.h"
 #include "memory-tic-tac-toe.h"
 #include "Numerical_XO.h"
+#include "FiveByFive.h"
+#include "WordTicTacToe.h"
+#include "InfinityTicTacToe.h"
+#include "Diamond_xo.h"
+#include "Misere_xo.h"
+
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <exception>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -36,40 +43,127 @@ void play_numerical_xo() {
     game.run();
 }
 
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFiveUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_word_tic_tac_toe() {
+    try {
+        auto ui = std::make_shared<WordConsoleUI>();
+        auto board = std::make_shared<WordBoard>("dic.txt");
+        auto players = ui->setup_players();
+
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+    catch (const std::exception& e) {
+        std::cout << "Word game error: " << e.what() << '\n';
+        std::cout << "Make sure dic.txt is in the working directory.\n";
+    }
+}
+
+void play_infinity_tic_tac_toe() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Diamond_xo() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Misere_xo() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "2. Memory Tic-Tac-Toe (3x3)\n"
-            << "3. Numerical Tic-Tac-Toe (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+        std::cout << "\n================================\n"
+                  << "       FCAI Board Games Menu\n"
+                  << "================================\n"
+                  << "1. Classic X-O (3x3)\n"
+                  << "2. Memory Tic-Tac-Toe (3x3)\n"
+                  << "3. Numerical Tic-Tac-Toe (3x3)\n"
+                  << "4. 5x5 Tic-Tac-Toe\n"
+                  << "5. Word Tic-Tac-Toe\n"
+                  << "6. Infinity Tic-Tac-Toe\n"
+                  << "7. Diamond_xo\n"
+                  << "8. Misere_xo (3x3)\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
+
         if (!(std::cin >> choice)) {
             std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cin.ignore(
+                std::numeric_limits<std::streamsize>::max(), '\n'
+            );
+            std::cout << "Invalid input. Please enter a number.\n";
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0) {
+            std::cout << "Goodbye!\n";
+            break;
+        }
 
         switch (choice) {
             case 1:
                 play_xo();
                 break;
+
             case 2:
                 play_mttt();
                 break;
+
             case 3:
                 play_numerical_xo();
                 break;
+
+            case 4:
+                play_five_by_five();
+                break;
+
+            case 5:
+                play_word_tic_tac_toe();
+                break;
+
+            case 6:
+                play_infinity_tic_tac_toe();
+                break;
+
+            case 7:
+                play_Diamond_xo();
+                break;
+
+            case 8:
+                play_Misere_xo();
+                break;
+
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
         }
     }
+
     return 0;
 }
