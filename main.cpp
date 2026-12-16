@@ -7,6 +7,8 @@
 #include "InfinityTicTacToe.h"
 #include "Diamond_XO.h"
 #include "Misere_XO.h"
+#include "FourByFour.h"
+#include "Pyramid.h"
 
 #include <iostream>
 #include <limits>
@@ -94,6 +96,24 @@ void play_Misere_xo() {
     game.run();
 }
 
+void play_four_by_four() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n================================\n"
@@ -105,8 +125,10 @@ int main() {
                   << "4. 5x5 Tic-Tac-Toe\n"
                   << "5. Word Tic-Tac-Toe\n"
                   << "6. Infinity Tic-Tac-Toe\n"
-                  << "7. Diamond_XO\n"
-                  << "8. Misere_XO (3x3)\n"
+                  << "7. Diamond_xo\n"
+                  << "8. Misere_xo (3x3)\n"
+                  << "9. 4x4 Tic-Tac-Toe\n"
+                  << "10. Pyramid Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -152,11 +174,19 @@ int main() {
                 break;
 
             case 7:
-                play_Diamond_XO();
+                play_Diamond_xo();
                 break;
 
             case 8:
-                play_Misere_XO();
+                play_Misere_xo();
+                break;
+
+            case 9:
+                play_four_by_four();
+                break;
+
+            case 10:
+                play_pyramid();
                 break;
 
             default:
