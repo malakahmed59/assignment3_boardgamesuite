@@ -5,8 +5,8 @@
 #include "FiveByFive.h"
 #include "WordTicTacToe.h"
 #include "InfinityTicTacToe.h"
-#include "Diamond_xo.h"
-#include "Misere_xo.h"
+#include "Diamond_XO.h"
+#include "Misere_XO.h"
 
 #include <iostream>
 #include <limits>
@@ -105,8 +105,8 @@ int main() {
                   << "4. 5x5 Tic-Tac-Toe\n"
                   << "5. Word Tic-Tac-Toe\n"
                   << "6. Infinity Tic-Tac-Toe\n"
-                  << "7. Diamond_xo\n"
-                  << "8. Misere_xo (3x3)\n"
+                  << "7. Diamond_XO\n"
+                  << "8. Misere_XO (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -152,11 +152,11 @@ int main() {
                 break;
 
             case 7:
-                play_Diamond_xo();
+                play_Diamond_XO();
                 break;
 
             case 8:
-                play_Misere_xo();
+                play_Misere_XO();
                 break;
 
             default:
