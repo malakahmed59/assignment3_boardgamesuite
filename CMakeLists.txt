@@ -27,6 +27,8 @@ add_executable(assignment3_boardgamesuite
         FourByFour.cpp
         Pyramid.h
         Pyramid.cpp
+        SUS_Game.h
+        SUS_Game.cpp
 )
 
 add_custom_command(TARGET assignment3_boardgamesuite POST_BUILD
