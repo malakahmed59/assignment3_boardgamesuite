@@ -9,6 +9,7 @@
 #include "Misere_XO.h"
 #include "FourByFour.h"
 #include "Pyramid.h"
+#include "SUS_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -114,6 +115,15 @@ void play_pyramid() {
     game.run();
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n================================\n"
@@ -129,6 +139,7 @@ int main() {
                   << "8. Misere_xo (3x3)\n"
                   << "9. 4x4 Tic-Tac-Toe\n"
                   << "10. Pyramid Tic-Tac-Toe\n"
+                  << "11. SUS Game\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -187,6 +198,10 @@ int main() {
 
             case 10:
                 play_pyramid();
+                break;
+
+            case 11:
+                play_sus();
                 break;
 
             default:
