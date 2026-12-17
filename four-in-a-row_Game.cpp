@@ -8,10 +8,33 @@ FourInARowBoard::FourInARowBoard()
 {
 }
 
+bool FourInARowBoard::update_board(
+    const bgf::Move<char>& move)
+{
+    int y = move.get_y();
+    char sym = move.get_symbol();
+
+    if (y < 0 || y >= columns || (sym != 'X' && sym != 'O'))
+    {
+        return false;
+    }
+
+    for (int x = rows - 1; x >= 0; --x)
+    {
+        if (board[x][y] == BLANK)
+        {
+            board[x][y] = sym;
+            ++n_moves;
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool FourInARowBoard::undo_move(
     const bgf::Move<char>& move)
 {
-
     int y = move.get_y();
 
     if (y < 0 || y >= columns)
@@ -21,7 +44,6 @@ bool FourInARowBoard::undo_move(
 
     for (int x = 0; x < rows; ++x)
     {
-
         if (board[x][y] != BLANK)
         {
             board[x][y] = BLANK;
@@ -38,14 +60,12 @@ bool FourInARowBoard::is_win(
 {
     char s = player.get_symbol();
 
-   
     for (int i = 0; i < rows; ++i)
     {
         for (int j = 0; j < columns; ++j)
         {
             if (board[i][j] == s)
             {
-
                 if (j <= columns - 4 &&
                     board[i][j + 1] == s &&
                     board[i][j + 2] == s &&
@@ -94,14 +114,12 @@ bool FourInARowBoard::is_draw(
 std::unique_ptr<bgf::Board<char>>
 FourInARowBoard::clone() const
 {
-
     return std::make_unique<FourInARowBoard>(*this);
 }
 
 std::optional<bgf::Move<char>>
 FourInARowMinimaxPlayer::choose_move()
 {
-
     const bgf::Board<char>* board =
         this->get_board_ptr();
 
@@ -130,7 +148,6 @@ FourInARowMinimaxPlayer::choose_move()
 
     for (const auto& move : candidates)
     {
-
         if (!sim_board->update_board(move))
             continue;
 
@@ -145,7 +162,6 @@ FourInARowMinimaxPlayer::choose_move()
 
         if (score > best_score)
         {
-
             best_score = score;
             best_move = move;
         }
@@ -156,7 +172,6 @@ FourInARowMinimaxPlayer::choose_move()
     return best_move;
 }
 
-
 FourInARowMinimaxPlayer::FourInARowMinimaxPlayer(
     std::string name, char symbol)
     : bgf::Player<char>(name, symbol, bgf::PlayerType::AI)
@@ -165,14 +180,12 @@ FourInARowMinimaxPlayer::FourInARowMinimaxPlayer(
 
 char FourInARowMinimaxPlayer::opponent_symbol() const
 {
-
     return (symbol == 'X') ? 'O' : 'X';
 }
 
 int FourInARowMinimaxPlayer::evaluate_board(
     const bgf::Board<char>& sim_board) const
 {
-
     const char AI = this->symbol;
     const char OPP = opponent_symbol();
     const char EMPTY = ' ';
@@ -186,7 +199,6 @@ int FourInARowMinimaxPlayer::evaluate_board(
 
     for (int r = 0; r < rows; ++r)
     {
-
         if (sim_board.get_cell(r, center) == AI)
             score += 3;
     }
@@ -199,7 +211,6 @@ int FourInARowMinimaxPlayer::evaluate_board(
 
             for (int i = 0; i < 4; ++i)
             {
-
                 char cell = sim_board.get_cell(
                     r + i * dr,
                     c + i * dc);
@@ -232,40 +243,32 @@ int FourInARowMinimaxPlayer::evaluate_board(
 
     for (int r = 0; r < rows; ++r)
     {
-
         for (int c = 0; c <= cols - 4; ++c)
         {
-
             evaluate_window(r, c, 0, 1);
         }
     }
 
     for (int r = 0; r <= rows - 4; ++r)
     {
-
         for (int c = 0; c < cols; ++c)
         {
-
             evaluate_window(r, c, 1, 0);
         }
     }
 
     for (int r = 0; r <= rows - 4; ++r)
     {
-
         for (int c = 0; c <= cols - 4; ++c)
         {
-
             evaluate_window(r, c, 1, 1);
         }
     }
 
     for (int r = 3; r < rows; ++r)
     {
-
         for (int c = 0; c <= cols - 4; ++c)
         {
-
             evaluate_window(r, c, -1, 1);
         }
     }
@@ -276,17 +279,14 @@ int FourInARowMinimaxPlayer::evaluate_board(
 std::vector<bgf::Move<char>>
 FourInARowBoard::get_valid_moves(char symbol) const
 {
-
     std::vector<bgf::Move<char>> moves;
 
     int order[] = { 3, 2, 4, 1, 5, 0, 6 };
 
     for (int col : order)
     {
-
         if (board[0][col] == BLANK)
         {
-
             moves.emplace_back(0, col, symbol);
         }
     }
@@ -301,7 +301,6 @@ int FourInARowMinimaxPlayer::minimax(
     int beta,
     bool is_maximizing) const
 {
-
     bgf::Player<char> self_probe(
         this->name,
         this->symbol,
@@ -326,7 +325,6 @@ int FourInARowMinimaxPlayer::minimax(
 
     if (is_maximizing)
     {
-
         int best_score =
             std::numeric_limits<int>::min();
 
@@ -335,7 +333,6 @@ int FourInARowMinimaxPlayer::minimax(
 
         for (const auto& move : moves)
         {
-
             sim_board.update_board(move);
 
             int score = minimax(
@@ -359,7 +356,6 @@ int FourInARowMinimaxPlayer::minimax(
     }
     else
     {
-
         int best_score =
             std::numeric_limits<int>::max();
 
@@ -368,7 +364,6 @@ int FourInARowMinimaxPlayer::minimax(
 
         for (const auto& move : moves)
         {
-
             sim_board.update_board(move);
 
             int score = minimax(
@@ -391,7 +386,6 @@ int FourInARowMinimaxPlayer::minimax(
         return best_score;
     }
 }
-
 
 FourInARowConsoleUI::FourInARowConsoleUI()
     : bgf::ConsoleUI<char>(6)
