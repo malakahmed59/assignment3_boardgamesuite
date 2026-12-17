@@ -1,26 +1,36 @@
 cmake_minimum_required(VERSION 3.20)
 project(assignment3_boardgamesuite)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(assignment3_boardgamesuite
         main.cpp
-        XO_Game.cpp
-        XO_Game.h
         BoardGame_Framework.h
+        XO_Game.h
+        XO_Game.cpp
         memory-tic-tac-toe.h
         memory-tic-tac-toe.cpp
-        XO-Windows.cpp
-        Misere_XO.h
-        Misere_XO.cpp
+        Numerical_XO.h
+        Numerical_XO.cpp
+        FiveByFive.h
+        FiveByFive.cpp
+        WordTicTacToe.h
+        WordTicTacToe.cpp
+        InfinityTicTacToe.h
+        InfinityTicTacToe.cpp
         Diamond_XO.h
         Diamond_XO.cpp
-        Numerical_XO.cpp
-        FiveByFive.cpp
-        WordTicTacToe.cpp
-        InfinityTicTacToe.cpp
+        Misere_XO.h
+        Misere_XO.cpp
+        FourByFour.h
         FourByFour.cpp
+        Pyramid.h
         Pyramid.cpp
 )
 
-configure_file(dic.txt ${CMAKE_CURRENT_BINARY_DIR}/dic.txt COPYONLY)
+add_custom_command(TARGET assignment3_boardgamesuite POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/dic.txt"
+        "$<TARGET_FILE_DIR:assignment3_boardgamesuite>/dic.txt"
+)
