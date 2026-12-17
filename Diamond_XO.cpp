@@ -63,10 +63,31 @@ bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
 }
 
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const {
+    // Needs a line of 3 AND a line of 4 in two different directions.
+    // (A single line of 4 also contains lines of 3, so it must not count twice.)
     char sym = player.get_symbol();
-    int l3 = count_lines(sym, 3);
-    int l4 = count_lines(sym, 4);
-    return l3 >= 1 && l4 >= 1 && (l3 + l4) >= 2;
+    const int dirs[4][2] = { {0, 1}, {1, 0}, {1, 1}, {1, -1} };
+    bool has3[4] = {}, has4[4] = {};
+
+    for (int d = 0; d < 4; ++d) {
+        for (int r = 0; r < 5; ++r) {
+            for (int c = 0; c < 5; ++c) {
+                int len = 0;
+                for (int nr = r, nc = c;
+                     in_bounds(nr, nc) && board[nr][nc] == sym;
+                     nr += dirs[d][0], nc += dirs[d][1]) {
+                    ++len;
+                }
+                if (len >= 3) has3[d] = true;
+                if (len >= 4) has4[d] = true;
+            }
+        }
+    }
+
+    for (int a = 0; a < 4; ++a)
+        for (int b = 0; b < 4; ++b)
+            if (a != b && has4[a] && has3[b]) return true;
+    return false;
 }
 
 bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
@@ -162,7 +183,11 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_player
         std::cout << "Enter " << label << " name: ";
         std::getline(std::cin >> std::ws, name);
         std::cout << "Choose type (1. Human, 2. Random, 3. Smart AI): ";
-        std::cin >> choice;
+        while (!(std::cin >> choice) || choice < 1 || choice > 3) {
+            std::cin.clear();
+            std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            std::cout << "Invalid choice. Enter 1, 2, or 3: ";
+        }
         if (choice == 2) {
             return std::static_pointer_cast<bgf::Player<char>>(
                 std::make_shared<bgf::RandomPlayer<char>>(name, sym));
