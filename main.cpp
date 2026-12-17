@@ -10,6 +10,7 @@
 #include "FourByFour.h"
 #include "Pyramid.h"
 #include "SUS_Game.h"
+#include "four-in-a-row_Game.h"
 
 #include <iostream>
 #include <limits>
@@ -124,6 +125,15 @@ void play_sus() {
     game.run();
 }
 
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n================================\n"
@@ -140,6 +150,7 @@ int main() {
                   << "9. 4x4 Tic-Tac-Toe\n"
                   << "10. Pyramid Tic-Tac-Toe\n"
                   << "11. SUS Game\n"
+                  << "12. Four in a Row\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -202,6 +213,10 @@ int main() {
 
             case 11:
                 play_sus();
+                break;
+
+            case 12:
+                play_four_in_a_row();
                 break;
 
             default:
