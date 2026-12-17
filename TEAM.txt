@@ -1,7 +1,7 @@
 // File with team details and who did which part of the code
 SECTION:       S13
 
-ZIP_FILE:      CS213_A3_S13_Part1_Maya_20243007_20250658_20250697_20250772.zip
+ZIP_FILE:      CS213_A3_S13_Part2_Maya_20243007_20250658_20250697_20250772.zip
 
 ID1:           20243007
 NAME1:         Mohammed Adel
